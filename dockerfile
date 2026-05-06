@@ -6,13 +6,7 @@ RUN apt-get update && apt-get install -y \
 
 WORKDIR /app
 
-COPY main.cpp .
-COPY error/ error/
-COPY parser/ parser/
-COPY scanner/ scanner/
-COPY sourceCodeDriver/ sourceCodeDriver/
-COPY CodeExamples/ /app/examples/
-COPY CMakeLists.txt .
+COPY . .
 
 RUN mkdir -p build && cd build && \
     cmake .. && \

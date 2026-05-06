@@ -18,11 +18,12 @@ std::string getFileName(const std::string& path)
 
 int main(int argc, char const *argv[])
 {   
-    std::cout << "Лексический анализатор языка Lua" << std::endl;
+    std::cout << "Лексический анализатор языка Lua";
     
     if (argc < 2) 
     {
-        std::cerr << "Ошибка: не указаны файлы для анализа" << std::endl;
+        std::cout << "\nОшибка: не указаны файлы для анализа" << std::endl;
+        return 0;
     }
     
     std::shared_ptr<Error> errorPtr = std::make_shared<Error>();
@@ -54,6 +55,3 @@ int main(int argc, char const *argv[])
 
 // chcp 65001
 // ./Compiler ../CodeExamples/Example1.lua ../CodeExamples/Example2.lua
-
-// нужно ли переполнение
-// лексикографический порядок???

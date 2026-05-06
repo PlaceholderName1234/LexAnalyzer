@@ -17,17 +17,37 @@ Driver::Driver(std::shared_ptr<Error> errorPtr) : errorPtr(std::move(errorPtr)) 
 
 void Driver::resetText(char const *path) 
 {
-    std::ifstream file(path);
+    std::ifstream file(path, std::ios::binary);
 
-    if (!file) 
-    {
+    if (!file) {
         errorPtr->error("Не удалось открыть файл");
+        return;
     }
 
     std::stringstream buffer;
     buffer << file.rdbuf();
     std::string content = buffer.str();
-    Driver::inputChain.assign(content.begin(), content.end());
+    
+    std::string normalized;
+    normalized.reserve(content.size());
+    
+    for (size_t i = 0; i < content.size(); i++) {
+        if (content[i] == '\r')
+        {
+            if (i + 1 < content.size() && content[i + 1] == '\n') {
+                normalized.push_back('\n');
+                i++;
+            }
+            else {
+                normalized.push_back('\n');
+            }
+        }
+        else {
+            normalized.push_back(content[i]);
+        }
+    }
+    
+    Driver::inputChain.assign(normalized.begin(), normalized.end());
     Driver::line = 1;
     Driver::position = 0;
 

@@ -9,12 +9,3 @@
 0XA23p
 0xA23pa
 0X1.z
-
--- a
--- Z
--- A
--- a
--- A
--- abba
--- aBBa
--- abba

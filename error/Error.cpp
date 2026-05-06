@@ -4,7 +4,7 @@
 
 void Error::error(const std::string msg)
 {
-    std::cerr << "ERROR !!! " << msg << std::endl;
+    std::cout << "ERROR !!! " << msg << std::endl;
     exit(0);
 }
 
